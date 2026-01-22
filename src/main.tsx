@@ -1,15 +1,17 @@
 import ReactDOM from "react-dom/client";
+import { StrictMode } from "react";
 import { ReduxProvider } from "@/app/providers/redux";
 import { AppRouter } from "@/app/providers/router";
 import "antd/dist/reset.css";
 import "@/shared/styles/globals.scss";
-import { ConfigProvider } from "antd";
-import { theme } from "antd";
+import { CustomConfigProvider } from "@/app/providers/config";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
-  <ConfigProvider theme={{ algorithm: theme.defaultAlgorithm }}>
-    <ReduxProvider>
-      <AppRouter />
-    </ReduxProvider>
-  </ConfigProvider>,
+  <StrictMode>
+    <CustomConfigProvider>
+      <ReduxProvider>
+        <AppRouter />
+      </ReduxProvider>
+    </CustomConfigProvider>
+  </StrictMode>,
 );

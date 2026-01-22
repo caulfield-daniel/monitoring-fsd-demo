@@ -35,7 +35,7 @@ export const VehicleMenuItem = ({ vehicle }: VehicleMenuItemProps) => {
           {vehicleSpeedNum}
         </TagWithTooltip>
         <TagWithTooltip
-          tooltip={vehicle.satellitesCount.toString()}
+          tooltip={`Количество спутников: ${vehicle.satellitesCount}`}
           variant="filled"
           icon={<ApartmentOutlined />}
         />
