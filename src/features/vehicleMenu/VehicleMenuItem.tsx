@@ -1,7 +1,8 @@
 import type { Vehicle } from "@/entities/vehicle";
-import { Flex, Space, Badge, Tag, Progress, Typography } from "antd";
+import { Flex, Space, Badge, Progress, Typography } from "antd";
 import { AimOutlined, WifiOutlined, ApartmentOutlined } from "@ant-design/icons";
 import { getColorBySignalStrength, getColorBySpeed } from "./vehicleMenuUtils";
+import { TagWithTooltip } from "@/shared/ui";
 
 interface VehicleMenuItemProps {
   vehicle: Vehicle;
@@ -11,29 +12,38 @@ export const VehicleMenuItem = ({ vehicle }: VehicleMenuItemProps) => {
   const vehicleSpeedNum = Number(vehicle.speed.split(" ")[0]);
   return (
     <Flex gap="small" justify="space-between">
-      <Space align="center" style={{ width: "100%" }}>
+      <Space align="center">
         <Badge
           dot
           offset={[0, 8]}
           status={vehicle.status === "online" ? "success" : "error"}
           title={vehicle.status}
         >
-          <Tag variant="filled" title={vehicle.name}>
+          <TagWithTooltip variant="filled" tooltip={vehicle.name}>
             <Typography.Text>{vehicle.number}</Typography.Text>
-          </Tag>
+          </TagWithTooltip>
         </Badge>
       </Space>
 
       <Space align="center" size="small">
-        <Tag
+        <TagWithTooltip
+          tooltip={vehicle.speed}
           style={{ width: 40, textAlign: "center" }}
           color={getColorBySpeed(vehicleSpeedNum)}
           variant="solid"
         >
           {vehicleSpeedNum}
-        </Tag>
-        <Tag variant="filled" icon={<ApartmentOutlined />} />
-        <Tag variant="filled" icon={<WifiOutlined />}>
+        </TagWithTooltip>
+        <TagWithTooltip
+          tooltip={vehicle.satellitesCount.toString()}
+          variant="filled"
+          icon={<ApartmentOutlined />}
+        />
+        <TagWithTooltip
+          tooltip={`Уровень сигнала: ${vehicle.signalStrength}%`}
+          variant="filled"
+          icon={<WifiOutlined />}
+        >
           <Progress
             strokeColor={getColorBySignalStrength(vehicle.signalStrength)}
             size="small"
@@ -41,8 +51,8 @@ export const VehicleMenuItem = ({ vehicle }: VehicleMenuItemProps) => {
             showInfo={false}
             steps={5}
           />
-        </Tag>
-        <Tag icon={<AimOutlined />} />
+        </TagWithTooltip>
+        <TagWithTooltip tooltip={"Найти на карте"} icon={<AimOutlined />} />
       </Space>
     </Flex>
   );
