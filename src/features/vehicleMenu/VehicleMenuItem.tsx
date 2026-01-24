@@ -3,6 +3,7 @@ import { Flex, Space, Badge, Progress, Typography } from "antd";
 import { AimOutlined, WifiOutlined, ApartmentOutlined } from "@ant-design/icons";
 import { getColorBySignalStrength, getColorBySpeed } from "./vehicleMenuUtils";
 import { TagWithTooltip } from "@/shared/ui";
+import { ToggleVehicleOnMap } from "@/features/toggleVehicleOnMap";
 
 interface VehicleMenuItemProps {
   vehicle: Vehicle;
@@ -13,6 +14,7 @@ export const VehicleMenuItem = ({ vehicle }: VehicleMenuItemProps) => {
   return (
     <Flex gap="small" justify="space-between">
       <Space align="center">
+        <ToggleVehicleOnMap vehicleId={vehicle.id} />
         <Badge
           dot
           offset={[0, 8]}
