@@ -1,9 +1,11 @@
 import { configureStore } from "@reduxjs/toolkit";
 import vehicleReducer from "@/entities/vehicle/vehicle.slice";
+import { toggleVehicleOnMapReducer } from "@/features/toggleVehicleOnMap";
 
 export const store = configureStore({
   reducer: {
     vehicle: vehicleReducer,
+    toggleVehicleOnMap: toggleVehicleOnMapReducer,
   },
 });
 

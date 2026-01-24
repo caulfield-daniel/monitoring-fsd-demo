@@ -1,11 +1,17 @@
-import { useState, useMemo } from "react";
-import { useSelector } from "react-redux";
+import { useState, useMemo, useEffect } from "react";
+import { useSelector, useDispatch } from "react-redux";
 
 import { VehicleSearch, VehicleFilter, VehicleMenu } from "@/features";
-import { selectVehicles, type VehicleStatus } from "@/entities/vehicle";
+import { selectVehicles, type VehicleStatus, loadVehicles, mockVehicles } from "@/entities/vehicle";
 
 export const VehiclesPage = () => {
+  const dispatch = useDispatch();
   const vehicles = useSelector(selectVehicles);
+
+  // загружаем мок-данные при монтировании
+  useEffect(() => {
+    dispatch(loadVehicles(mockVehicles));
+  }, [dispatch]);
 
   // единый источник истины
   const [search, setSearch] = useState("");

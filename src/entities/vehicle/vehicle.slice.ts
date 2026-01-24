@@ -20,6 +20,13 @@ const vehicleSlice = createSlice({
   initialState, // начальные данные
   reducers: {
     /**
+     * Загружает транспорт (например, из API)
+     * @param action.payload - массив транспортных средств
+     */
+    loadVehicles(state, action: PayloadAction<Vehicle[]>) {
+      state = action.payload;
+    },
+    /**
      * Переключает статус транспорта по ID
      *
      * @param action.payload - id транспорта (string)
@@ -41,7 +48,7 @@ const vehicleSlice = createSlice({
 });
 
 // Экспортируем экшены — чтобы диспатчить из компонентов
-export const { toggleVehicleStatus, resetVehicles } = vehicleSlice.actions;
+export const { loadVehicles, toggleVehicleStatus, resetVehicles } = vehicleSlice.actions;
 
 // Экспортируем редьюсер — чтобы добавить в store
 export default vehicleSlice.reducer;
