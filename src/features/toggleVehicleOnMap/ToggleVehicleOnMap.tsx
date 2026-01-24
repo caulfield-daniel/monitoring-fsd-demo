@@ -15,7 +15,7 @@ export const ToggleVehicleOnMap = ({ vehicleId }: ToggleVehicleOnMapProps) => {
   const tooltip = isVisible ? "Показать на карте" : "Скрыть с карты";
 
   return (
-    <Tooltip title={tooltip}>
+    <Tooltip title={tooltip} mouseEnterDelay={0.5} mouseLeaveDelay={0.01}>
       <Button
         type="text"
         size="small"
