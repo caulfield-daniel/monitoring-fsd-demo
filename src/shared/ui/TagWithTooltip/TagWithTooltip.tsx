@@ -9,7 +9,7 @@ interface TagWithTooltipProps extends Omit<AntTagProps, "children"> {
 
 export const TagWithTooltip = ({ tooltip, children, ...tagProps }: TagWithTooltipProps) => {
   return (
-    <Tooltip title={tooltip}>
+    <Tooltip title={tooltip} mouseEnterDelay={0.01} >
       <Tag children={children} {...tagProps} />
     </Tooltip>
   );
