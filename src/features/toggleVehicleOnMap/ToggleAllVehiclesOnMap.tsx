@@ -12,8 +12,8 @@ export const ToggleAllVehiclesOnMap = () => {
   return (
     <Button
       onClick={() => dispatch(toggleAllVehiclesOnMap())}
-      type="text"
-      icon={allVisible ? <EyeFilled /> : <EyeInvisibleFilled />}
+      type="dashed"
+      icon={allVisible ? <EyeInvisibleFilled /> : <EyeFilled />}
     >
       {text}
     </Button>
