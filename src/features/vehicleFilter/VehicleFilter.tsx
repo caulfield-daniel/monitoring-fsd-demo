@@ -13,17 +13,9 @@ interface VehicleFilterProps {
   onChange: (status: VehicleStatus | "all") => void;
 }
 
-export const VehicleFilter = ({
-  value,
-  stats,
-  onChange,
-}: VehicleFilterProps) => {
+export const VehicleFilter = ({ value, stats, onChange }: VehicleFilterProps) => {
   return (
-    <Select
-      value={value}
-      onChange={onChange}
-      style={{ width: 200 }}
-    >
+    <Select size="middle" value={value} onChange={onChange} style={{ width: 100 }}>
       <Option value="all">all ({stats.all})</Option>
       <Option value="online">online ({stats.online})</Option>
       <Option value="offline">offline ({stats.offline})</Option>

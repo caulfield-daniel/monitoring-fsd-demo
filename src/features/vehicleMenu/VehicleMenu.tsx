@@ -1,8 +1,9 @@
-import { Menu, type MenuProps } from "antd";
+import { Flex, Menu, Divider, type MenuProps } from "antd";
 import { useVehicleActions } from "./useVehicleActions";
-import { type Vehicle } from "@/entities/vehicle";
-import { useMemo } from "react";
+import type { Vehicle, VehicleStatus } from "@/entities/vehicle";
+import { useMemo, useState } from "react";
 import { VehicleMenuItem } from "./VehicleMenuItem";
+import { VehicleMenuControls } from "./VehicleMenuControls";
 
 interface VehicleMenuProps {
   vehicles: Vehicle[];
@@ -11,11 +12,27 @@ interface VehicleMenuProps {
 export const VehicleMenu = ({ vehicles }: VehicleMenuProps) => {
   const { toggleStatus } = useVehicleActions();
 
-  // const activeVehiclesKeys = useMemo(() => vehicles.map((vehicle) => vehicle.id), [vehicles]);
+  const [search, setSearch] = useState("");
+  const [status, setStatus] = useState<VehicleStatus | "all">("all");
 
+  // Вычисляем статистику
+  const stats = useMemo(() => {
+    const online = vehicles.filter((v) => v.status === "online").length;
+    const offline = vehicles.filter((v) => v.status === "offline").length;
+    return { all: vehicles.length, online, offline };
+  }, [vehicles]);
+
+  // Фильтруем
+  const filteredVehicles = useMemo(() => {
+    return vehicles
+      .filter((v) => v.name.toLowerCase().includes(search.toLowerCase()))
+      .filter((v) => status === "all" || v.status === status);
+  }, [vehicles, search, status]);
+
+  // Используем отфильтрованный массив
   const vehicleItems: MenuProps["items"] = useMemo(
     () =>
-      vehicles.map((vehicle) => ({
+      filteredVehicles.map((vehicle) => ({
         key: vehicle.id,
         label: <VehicleMenuItem vehicle={vehicle} />,
         children: [
@@ -28,8 +45,20 @@ export const VehicleMenu = ({ vehicles }: VehicleMenuProps) => {
           },
         ],
       })),
-    [vehicles, toggleStatus],
+    [filteredVehicles, toggleStatus],
   );
 
-  return <Menu style={{ width: "500px" }} items={vehicleItems} mode="vertical" />;
+  return (
+    <Flex vertical gap="small">
+      <VehicleMenuControls
+        search={search}
+        status={status}
+        stats={stats}
+        onSearchChange={setSearch}
+        onStatusChange={setStatus}
+      />
+      <Divider />
+      <Menu items={vehicleItems} mode="vertical" />
+    </Flex>
+  );
 };

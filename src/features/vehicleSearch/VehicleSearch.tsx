@@ -12,7 +12,7 @@ export const VehicleSearch = ({ value, onChange }: VehicleSearchProps) => {
       value={value}
       onChange={(e) => onChange(e.target.value)}
       allowClear
-      style={{ width: 240 }}
+      // style={{ width: 240 }}
     />
   );
 };
