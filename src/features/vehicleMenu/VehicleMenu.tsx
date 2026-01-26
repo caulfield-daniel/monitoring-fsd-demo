@@ -49,7 +49,8 @@ export const VehicleMenu = ({ vehicles }: VehicleMenuProps) => {
   );
 
   return (
-    <Flex vertical gap="small">
+    <Flex vertical gap="small" justify="center" style={{ width: "100%" }}>
+      <Divider size="small" />
       <VehicleMenuControls
         search={search}
         status={status}
@@ -57,7 +58,7 @@ export const VehicleMenu = ({ vehicles }: VehicleMenuProps) => {
         onSearchChange={setSearch}
         onStatusChange={setStatus}
       />
-      <Divider />
+      <Divider size="small" />
       <Menu items={vehicleItems} mode="vertical" />
     </Flex>
   );

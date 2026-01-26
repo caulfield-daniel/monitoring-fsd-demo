@@ -21,7 +21,7 @@ export const VehicleMenuItem = ({ vehicle }: VehicleMenuItemProps) => {
           status={vehicle.status === "online" ? "success" : "error"}
           title={vehicle.status}
         >
-          <TagWithTooltip variant="filled" tooltip={vehicle.name}>
+          <TagWithTooltip variant="filled" tooltip={vehicle.name} style={{width: 90, textAlign: 'center'}}>
             <Typography.Text>{vehicle.number}</Typography.Text>
           </TagWithTooltip>
         </Badge>

@@ -1,0 +1,13 @@
+.header {
+  background-color: var(--ant-color-primary);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.headerTitle {
+  font-size: var(--ant-font-size-heading-2);
+  font-weight: var(--ant-font-weight-strong);
+  color: var(--ant-color-primary-bg);
+  line-height: var(--ant-color-line-height-lg);
+}
