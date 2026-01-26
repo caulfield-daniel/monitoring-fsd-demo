@@ -23,8 +23,8 @@ const vehicleSlice = createSlice({
      * Загружает транспорт (например, из API)
      * @param action.payload - массив транспортных средств
      */
-    loadVehicles(state, action: PayloadAction<Vehicle[]>) {
-      state = action.payload;
+    loadVehicles(_state, action: PayloadAction<Vehicle[]>) {
+      return [...action.payload];
     },
     /**
      * Переключает статус транспорта по ID
@@ -41,8 +41,8 @@ const vehicleSlice = createSlice({
     /**
      * Сбрасывает состояние к начальному (для демо/тестов)
      */
-    resetVehicles() {
-      return initialState;
+    resetVehicles(_state) {
+      return [...initialState];
     },
   },
 });
