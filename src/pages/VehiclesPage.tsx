@@ -4,7 +4,7 @@ import { useSelector, useDispatch } from "react-redux";
 import { VehicleMenu } from "@/features";
 import { selectVehicles, loadVehicles, mockVehicles } from "@/entities/vehicle";
 import { Sidebar, Header, Content } from "@/shared/ui";
-import { Layout, Breadcrumb } from "antd";
+import { Layout } from "antd";
 
 export const VehiclesPage = () => {
   const dispatch = useDispatch();
