@@ -11,7 +11,7 @@ interface ToggleVehicleOnMapProps {
 
 export const ToggleVehicleOnMap = ({ vehicleId }: ToggleVehicleOnMapProps) => {
   const dispatch = useDispatch();
-  const isVisible = useSelector(selectVehicleVisibility(vehicleId));
+  const isVisible = useSelector((state) => selectVehicleVisibility(state, vehicleId));
   const tooltip = isVisible ? "Показать на карте" : "Скрыть с карты";
 
   return (
