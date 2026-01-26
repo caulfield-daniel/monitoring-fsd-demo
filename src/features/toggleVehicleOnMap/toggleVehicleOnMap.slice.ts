@@ -34,6 +34,27 @@ const toggleVehicleOnMapSlice = createSlice({
       state.visibility[vehicleId] = !state.visibility[vehicleId];
     },
 
+    // Отобразить весь транспорт на карте
+    showAllVehiclesOnMap: (state) => {
+      Object.keys(state.visibility).forEach((vehicleId) => {
+        state.visibility[vehicleId] = true;
+      });
+    },
+
+    // Скрыть весь транспорт с карты
+    hideAllVehiclesOnMap: (state) => {
+      Object.keys(state.visibility).forEach((vehicleId) => {
+        state.visibility[vehicleId] = false;
+      });
+    },
+
+    // Переключить видимость всего транспорта
+    toggleAllVehiclesOnMap: (state) => {
+      Object.keys(state.visibility).forEach((vehicleId) => {
+        state.visibility[vehicleId] = !state.visibility[vehicleId];
+      });
+    },
+
     // Сбросить состояние
     resetVisibility: () => initialState,
   },
@@ -41,7 +62,7 @@ const toggleVehicleOnMapSlice = createSlice({
   extraReducers: (builder) => {
     // Добавляем обработку внешнего действия 'loadVehicles'
     // Это позволяет реагировать на событие из другой части приложения
-    
+
     // Конкретно в данном случае это необходимо, чтобы при загрузке транспорта
     // автоматически инициализировать его видимость на карте
     builder.addCase(loadVehicles, (state, action) => {
@@ -55,7 +76,14 @@ const toggleVehicleOnMapSlice = createSlice({
   },
 });
 
-export const { showVehicleOnMap, hideVehicleOnMap, toggleVehicleOnMap, resetVisibility } =
-  toggleVehicleOnMapSlice.actions;
+export const {
+  showVehicleOnMap,
+  hideVehicleOnMap,
+  toggleVehicleOnMap,
+  resetVisibility,
+  showAllVehiclesOnMap,
+  hideAllVehiclesOnMap,
+  toggleAllVehiclesOnMap,
+} = toggleVehicleOnMapSlice.actions;
 
 export default toggleVehicleOnMapSlice.reducer;
