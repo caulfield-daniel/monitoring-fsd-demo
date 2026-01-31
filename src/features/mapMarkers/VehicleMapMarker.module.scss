@@ -1,0 +1,20 @@
+.tooltip {
+  background-color: var(--ant-color-bg-elevated);
+  color: var(--ant-color-text);
+  border: 1px solid var(--ant-color-border);
+  border-radius: var(--ant-border-radius-lg);
+  box-shadow: var(--ant-box-shadow-secondary);
+  font-weight: 500;
+  padding: var(--ant-padding-lg);
+  transition: opacity var(--ant-motion-duration-slow) var(--ant-motion-ease-in-out-circ) !important;
+
+  &::before {
+    display: none;
+  }
+}
+
+.icon {
+  :hover {
+    scale: 1.1;
+  }
+}

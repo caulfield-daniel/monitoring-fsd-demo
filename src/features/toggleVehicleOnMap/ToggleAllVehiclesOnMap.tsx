@@ -2,16 +2,19 @@ import { Button } from "antd";
 import { EyeFilled, EyeInvisibleFilled } from "@ant-design/icons";
 import { useDispatch, useSelector } from "react-redux";
 import { selectAllVehiclesVisibility } from "./selectAllVehiclesVisibility";
-import { toggleAllVehiclesOnMap } from "./toggleVehicleOnMap.slice";
+import { hideAllVehiclesOnMap, showAllVehiclesOnMap } from "./toggleVehicleOnMap.slice";
 
 export const ToggleAllVehiclesOnMap = () => {
   const dispatch = useDispatch();
   const allVisible = useSelector(selectAllVehiclesVisibility);
-  const text = allVisible ? "Отобразить все" : "Скрыть все";
+  const text = allVisible ? "Скрыть все" : "Отобразить все";
+  const handleClick = () => {
+    dispatch(allVisible ? hideAllVehiclesOnMap() : showAllVehiclesOnMap());
+  };
 
   return (
     <Button
-      onClick={() => dispatch(toggleAllVehiclesOnMap())}
+      onClick={handleClick}
       type="dashed"
       icon={allVisible ? <EyeInvisibleFilled /> : <EyeFilled />}
     >

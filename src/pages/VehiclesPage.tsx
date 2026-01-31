@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
 
-import { VehicleMenu } from "@/features";
+import { VehicleMenu, Map } from "@/features";
 import { selectVehicles, loadVehicles, mockVehicles } from "@/entities/vehicle";
 import { Sidebar, Header, Content } from "@/shared/ui";
 import { Layout } from "antd";
@@ -17,12 +17,14 @@ export const VehiclesPage = () => {
 
   return (
     <Layout style={{ height: "100%" }}>
-      <Header></Header>
+      <Header />
       <Layout>
         <Sidebar>
           <VehicleMenu vehicles={vehicles} />
         </Sidebar>
-        <Content>Content</Content>
+        <Content>
+          <Map center={[45, 42]} vehicles={vehicles} />
+        </Content>
       </Layout>
     </Layout>
   );

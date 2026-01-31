@@ -1,6 +1,7 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import type { Vehicle } from "./vehicle.types";
 import { mockVehicles } from "./vehicle.mocks";
+import { addComputedData } from "@/shared/lib/coordinateParser";
 
 // Начальное состояние — тестовые данные
 const initialState: Vehicle[] = mockVehicles;
@@ -24,7 +25,7 @@ const vehicleSlice = createSlice({
      * @param action.payload - массив транспортных средств
      */
     loadVehicles(_state, action: PayloadAction<Vehicle[]>) {
-      return [...action.payload];
+      return addComputedData([...action.payload]);
     },
     /**
      * Переключает статус транспорта по ID

@@ -1,8 +1,8 @@
 import type { Vehicle } from "@/entities/vehicle";
-import { Flex, Space, Badge, Progress, Typography } from "antd";
+import { Flex, Space, Progress } from "antd";
 import { AimOutlined, WifiOutlined, ApartmentOutlined } from "@ant-design/icons";
 import { getColorBySignalStrength, getColorBySpeed } from "./vehicleMenuUtils";
-import { TagWithTooltip } from "@/shared/ui";
+import { VehicleNumberTag, TagWithTooltip } from "@/shared/ui";
 import { ToggleVehicleOnMap } from "@/features/toggleVehicleOnMap";
 
 interface VehicleMenuItemProps {
@@ -15,16 +15,7 @@ export const VehicleMenuItem = ({ vehicle }: VehicleMenuItemProps) => {
     <Flex gap="small" justify="space-between">
       <Space align="center">
         <ToggleVehicleOnMap vehicleId={vehicle.id} />
-        <Badge
-          dot
-          offset={[0, 8]}
-          status={vehicle.status === "online" ? "success" : "error"}
-          title={vehicle.status}
-        >
-          <TagWithTooltip variant="filled" tooltip={vehicle.name} style={{width: 90, textAlign: 'center'}}>
-            <Typography.Text>{vehicle.number}</Typography.Text>
-          </TagWithTooltip>
-        </Badge>
+        <VehicleNumberTag statusBadge vehicle={vehicle} />
       </Space>
 
       <Space align="center" size="small">

@@ -1,4 +1,5 @@
 import { type RootState } from "@/app/store";
+import { createSelector } from "@reduxjs/toolkit";
 
 /**
  * Селектор: получает список всех транспортных средств из Redux-стейта
@@ -12,3 +13,17 @@ import { type RootState } from "@/app/store";
  * @returns массив объектов Vehicle
  */
 export const selectVehicles = (state: RootState) => state.vehicle;
+
+/**
+ * Селектор для получения объекта транспортного средства по его идентификатору
+ *
+ * @param state - Корневое состояние приложения (RootState)
+ * @param vehicleId - Уникальный идентификатор транспортного средства
+ * @returns Объект транспортного средства, если найден; иначе — undefined
+ *
+ */
+
+export const selectVehicleById = createSelector(
+  [(state: RootState) => state.vehicle, (_state, id) => id],
+  (vehicles, id) => vehicles.find((v) => v.id === id),
+);

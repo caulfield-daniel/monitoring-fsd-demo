@@ -1,0 +1,1 @@
+export { VehicleMapMarker } from "./VehicleMapMarker";

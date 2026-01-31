@@ -4,6 +4,7 @@ import type { Vehicle, VehicleStatus } from "@/entities/vehicle";
 import { useMemo, useState } from "react";
 import { VehicleMenuItem } from "./VehicleMenuItem";
 import { VehicleMenuControls } from "./VehicleMenuControls";
+import styles from "./VehicleMenu.module.scss";
 
 interface VehicleMenuProps {
   vehicles: Vehicle[];
@@ -59,7 +60,7 @@ export const VehicleMenu = ({ vehicles }: VehicleMenuProps) => {
         onStatusChange={setStatus}
       />
       <Divider size="small" />
-      <Menu items={vehicleItems} mode="vertical" />
+      <Menu className={styles.menuContainer} items={vehicleItems} mode="vertical" />
     </Flex>
   );
 };

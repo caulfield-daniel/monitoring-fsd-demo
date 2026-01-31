@@ -27,7 +27,7 @@ export const Sidebar = ({ children, ...siderProps }: SidebarProps) => {
   ];
   return (
     <Layout.Sider className={styles.sidebar} width={420} {...siderProps}>
-      <Flex className={styles.sidebarContent} justify="center" vertical>
+      <Flex className={styles.sidebarContent} justify="start" vertical>
         <Tabs defaultActiveKey="1" items={navTabs} size="small" tabPlacement="bottom" centered/>
         {children}
       </Flex>
