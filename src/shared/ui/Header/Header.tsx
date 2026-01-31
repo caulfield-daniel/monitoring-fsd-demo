@@ -10,7 +10,7 @@ export const Header = ({ _children, ...headerProps }: HeaderProps) => {
   return (
     <Layout.Header className={styles.header} {...headerProps}>
       <Flex align="center">
-        <span className={styles.headerTitle}>citrix</span>
+        <span className={styles.headerTitle}>MONITORING-FSD</span>
       </Flex>
     </Layout.Header>
   );
